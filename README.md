@@ -8,7 +8,7 @@ The product catalog is fictional and used to demonstrate application-engineering
 
 ## Live Demo
 
-Live demo: deployment pending.
+Live demo: <https://energy-solution-configurator-ai.onrender.com>
 
 ## Screenshots
 
