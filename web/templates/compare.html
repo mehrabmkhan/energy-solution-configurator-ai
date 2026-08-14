@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Compare Products</h2>
+  <form method="get" action="/compare" class="form-grid">
+    <label>Product IDs, comma separated<input name="products" value="{{ selected_ids|join(',') }}"></label>
+    <button class="button" type="submit">Compare</button>
+  </form>
+  <table>
+    <thead><tr><th>Attribute</th>{% for item in selected %}<th>{{ item.name }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      <tr><th>Voltage</th>{% for item in selected %}<td>{{ item.voltage_min }}-{{ item.voltage_max }} V</td>{% endfor %}</tr>
+      <tr><th>Inputs</th>{% for item in selected %}<td>{{ item.phases|join(", ") }} / {{ item.wiring|join(", ") }}</td>{% endfor %}</tr>
+      <tr><th>Protocols</th>{% for item in selected %}<td>{{ item.protocols|join(", ") }}</td>{% endfor %}</tr>
+      <tr><th>Logging</th>{% for item in selected %}<td>{{ "Yes" if item.logging else "No" }}{% if item.logging %}, {{ item.memory_days }} days{% endif %}</td>{% endfor %}</tr>
+      <tr><th>Power Quality</th>{% for item in selected %}<td>{{ "Yes" if item.power_quality else "No" }}</td>{% endfor %}</tr>
+      <tr><th>Display</th>{% for item in selected %}<td>{{ "Yes" if item.display else "No" }}</td>{% endfor %}</tr>
+      <tr><th>Mounting</th>{% for item in selected %}<td>{{ item.mounting }}</td>{% endfor %}</tr>
+      <tr><th>Application Type</th>{% for item in selected %}<td>{{ item.application_fit|join(", ") }}</td>{% endfor %}</tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

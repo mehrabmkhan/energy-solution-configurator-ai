@@ -1,0 +1,11 @@
+flowchart LR
+    Wizard["Customer Requirements Wizard"] --> Validation["Engineering Validation"]
+    Validation --> Catalog["Fictional Product Catalog"]
+    Catalog --> Filters["Hard Compatibility Filters"]
+    Filters --> Scoring["Recommendation Scoring"]
+    Scoring --> BOM["BOM Generator"]
+    Scoring --> Explanation["AI/Rule Explanation Layer"]
+    BOM --> Report["Customer-Facing Report"]
+    Explanation --> Report
+    Report --> Dashboard["FastAPI Dashboard"]
+    Dashboard --> Store["SQLite Application Store"]

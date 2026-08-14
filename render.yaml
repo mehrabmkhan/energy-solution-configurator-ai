@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: energy-solution-configurator-ai
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: GRIDSELECT_DB
+        value: /app/data/gridselect.db
+      - key: GRIDSELECT_ENABLE_LLM
+        value: "false"

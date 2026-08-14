@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+{% set validation = result.validation %}
+{% set recommended = result.recommended %}
+<section class="grid">
+  <div class="panel"><div class="label">Validation</div><div class="metric {% if validation.status == 'VALID' %}status-valid{% elif validation.status == 'NEEDS CLARIFICATION' %}status-needs{% else %}status-bad{% endif %}">{{ validation.status }}</div></div>
+  <div class="panel"><div class="label">Recommended Product</div><div class="metric">{{ recommended.name if recommended else "None" }}</div></div>
+  <div class="panel"><div class="label">CT Recommendation</div><div class="metric">{{ result.ct_recommendation.ratio }}</div></div>
+  <div class="panel"><div class="label">Report</div><a class="button" href="/reports/{{ application_id }}.html">Download HTML Report</a></div>
+</section>
+
+<section class="panel" style="margin-top:16px;">
+  <h2>Application Assessment</h2>
+  <p>{{ result.customer_summary }}</p>
+  <p>{{ result.explanation }}</p>
+  {% if validation.errors %}<h3>Errors</h3><ul>{% for item in validation.errors %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+  {% if validation.warnings %}<h3>Warnings</h3><ul>{% for item in validation.warnings %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+  {% if validation.clarifications %}<h3>Questions To Clarify</h3><ul>{% for item in validation.clarifications %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+</section>
+
+<section class="panel" style="margin-top:16px;">
+  <h2>Ranking</h2>
+  <table><thead><tr><th>Product</th><th>Score</th><th>Compatible</th><th>Reasoning</th><th>Blockers</th></tr></thead><tbody>
+  {% for item in result.scored_products %}
+    <tr><td>{{ item.product.name }}</td><td class="score">{{ item.score }}</td><td>{{ "Yes" if item.compatible else "No" }}</td><td>{{ item.matches|join(" ") }}</td><td>{{ item.blockers|join(" ") }}</td></tr>
+  {% endfor %}
+  </tbody></table>
+</section>
+
+<section class="panel" style="margin-top:16px;">
+  <h2>Bill of Materials</h2>
+  <table><thead><tr><th>Qty</th><th>Item</th><th>Category</th><th>Notes</th></tr></thead><tbody>
+  {% for item in result.bom %}
+    <tr><td>{{ item.qty }}</td><td>{{ item.item }}</td><td>{{ item.category }}</td><td>{{ item.notes }}</td></tr>
+  {% else %}
+    <tr><td colspan="4">No BOM generated until hard compatibility requirements are satisfied.</td></tr>
+  {% endfor %}
+  </tbody></table>
+</section>
+
+<section class="panel" style="margin-top:16px;">
+  <h2>Implementation Notes</h2>
+  <ul>{% for item in result.implementation_notes %}<li>{{ item }}</li>{% endfor %}</ul>
+  <p class="muted">{{ disclaimer }}</p>
+</section>
+{% endblock %}

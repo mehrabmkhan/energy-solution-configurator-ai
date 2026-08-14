@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid">
+  <div class="panel"><div class="label">Applications This Week</div><div class="metric">{{ metrics.applications_this_week }}</div></div>
+  <div class="panel"><div class="label">Awaiting Clarification</div><div class="metric">{{ metrics.awaiting_clarification }}</div></div>
+  <div class="panel"><div class="label">Configured</div><div class="metric">{{ metrics.configured }}</div></div>
+  <div class="panel"><div class="label">Catalog Products</div><div class="metric">{{ metrics.catalog_products }}</div></div>
+</section>
+
+<section class="panel" style="margin-top:16px;">
+  <h2>New Application</h2>
+  <form method="post" action="/applications">
+    <h3>Customer Discovery</h3>
+    <div class="form-grid">
+      <label>Customer / Application<input name="customer_name" value="Demo Commercial Facility"></label>
+      <label>Application Type
+        <select name="application_type"><option>commercial facility</option><option>industrial plant</option><option>branch circuit monitoring</option><option>power quality application</option><option>rs-485 retrofit</option></select>
+      </label>
+      <label>Facility Type<input name="facility_type" value="Commercial building"></label>
+      <label>Country / Region<input name="region" value="Canada"></label>
+    </div>
+    <label>Description<textarea name="description">600 V three-phase service with Ethernet available, Modbus TCP required, and historical energy logging for the main electrical room.</textarea></label>
+
+    <h3>Electrical</h3>
+    <div class="form-grid">
+      <label>Phase<select name="phase"><option value="three">Three phase</option><option value="single">Single phase</option></select></label>
+      <label>Wiring<select name="wiring"><option>3P4W</option><option>3P3W</option><option>1P2W</option></select></label>
+      <label>Nominal Voltage<input name="nominal_voltage" value="600"></label>
+      <label>Frequency<select name="frequency"><option>60</option><option>50</option></select></label>
+      <label>Service Current<input name="service_current" value="1200"></label>
+      <label>CT Primary<input name="ct_primary" value="1500"></label>
+      <label>CT Secondary<select name="ct_secondary"><option>5</option><option>1</option><option>0.333</option></select></label>
+      <label>Number of Circuits<input name="circuit_count" value="1"></label>
+    </div>
+    <div class="check-grid"><label><input type="checkbox" name="pt_required"> PT required</label></div>
+
+    <h3>Monitoring</h3>
+    <div class="check-grid">
+      {% for item in ["Voltage","Current","Power","Energy","Power factor","Frequency","Demand","Power quality"] %}
+      <label><input type="checkbox" name="monitoring" value="{{ item }}" {% if item != "Power quality" %}checked{% endif %}> {{ item }}</label>
+      {% endfor %}
+    </div>
+
+    <h3>Communications</h3>
+    <div class="check-grid">
+      {% for item in ["Modbus TCP","Modbus RTU","RS-485","Ethernet","BACnet/IP","MQTT","Pulse output"] %}
+      <label><input type="checkbox" name="protocols" value="{{ item }}" {% if item in ["Modbus TCP","Ethernet"] %}checked{% endif %}> {{ item }}</label>
+      {% endfor %}
+    </div>
+
+    <h3>Infrastructure & Operations</h3>
+    <div class="check-grid">
+      <label><input type="checkbox" name="ethernet_available" checked> Ethernet available</label>
+      <label><input type="checkbox" name="rs485_available"> RS-485 available</label>
+      <label><input type="checkbox" name="cloud_connectivity"> Cloud connectivity</label>
+      <label><input type="checkbox" name="on_prem_only" checked> On-premise only</label>
+      <label><input type="checkbox" name="historian_required" checked> Historian required</label>
+      <label><input type="checkbox" name="local_display_required" checked> Local display required</label>
+      <label><input type="checkbox" name="revenue_grade_required"> Revenue grade required</label>
+      <label><input type="checkbox" name="remote_dashboard" checked> Remote dashboard</label>
+      <label><input type="checkbox" name="api_access" checked> API access</label>
+    </div>
+    <div class="form-grid">
+      <label>Mounting<select name="mounting"><option>panel</option><option>din rail</option></select></label>
+      <label>Data Retention Days<input name="data_retention_days" value="90"></label>
+    </div>
+    <p><button class="button" type="submit">Generate Recommendation</button></p>
+  </form>
+</section>
+
+<section class="panel" style="margin-top:16px;">
+  <h2>Recent Applications</h2>
+  <table><thead><tr><th>ID</th><th>Customer</th><th>Status</th><th>Recommended</th><th>Created</th></tr></thead><tbody>
+  {% for item in applications %}
+    <tr><td><a href="/applications/{{ item.id }}">{{ item.id }}</a></td><td>{{ item.customer_name }}</td><td>{{ item.status }}</td><td>{{ item.recommended_product or "None" }}</td><td>{{ item.created_at }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">No applications configured yet.</td></tr>
+  {% endfor %}
+  </tbody></table>
+  <p class="muted">{{ disclaimer }}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,108 @@
+catalog_version: "2026.08"
+disclaimer: "Fictional sample catalog for application-engineering demonstration. Not affiliated with any manufacturer."
+products:
+  - id: gridmeter-100
+    name: GridMeter 100
+    family: GridMeter
+    category: Panel energy meter
+    voltage_min: 90
+    voltage_max: 480
+    phases: [single, three]
+    wiring: ["1P2W", "3P3W", "3P4W"]
+    service_current_max: 800
+    ct_secondary: [1, 5]
+    protocols: [Modbus RTU, RS-485, Pulse output]
+    measurements: [Voltage, Current, Power, Energy, Power factor, Frequency]
+    logging: false
+    power_quality: false
+    ethernet: false
+    display: true
+    mounting: panel
+    revenue_grade: false
+    memory_days: 0
+    application_fit: [small panel, retrofit, tenant metering]
+    base_score: 58
+  - id: gridmeter-300
+    name: GridMeter 300
+    family: GridMeter
+    category: Networked energy meter
+    voltage_min: 90
+    voltage_max: 690
+    phases: [single, three]
+    wiring: ["1P2W", "3P3W", "3P4W"]
+    service_current_max: 2500
+    ct_secondary: [1, 5]
+    protocols: [Modbus TCP, Modbus RTU, Ethernet, RS-485, BACnet/IP]
+    measurements: [Voltage, Current, Power, Energy, Power factor, Frequency, Demand]
+    logging: true
+    power_quality: false
+    ethernet: true
+    display: true
+    mounting: panel
+    revenue_grade: false
+    memory_days: 90
+    application_fit: [commercial facility, industrial plant, building energy monitoring]
+    base_score: 74
+  - id: gridmeter-pq
+    name: GridMeter PQ
+    family: GridMeter
+    category: Power quality meter
+    voltage_min: 90
+    voltage_max: 690
+    phases: [three]
+    wiring: ["3P3W", "3P4W"]
+    service_current_max: 4000
+    ct_secondary: [1, 5]
+    protocols: [Modbus TCP, Modbus RTU, Ethernet, RS-485, BACnet/IP, MQTT]
+    measurements: [Voltage, Current, Power, Energy, Power factor, Frequency, Demand, Power quality]
+    logging: true
+    power_quality: true
+    ethernet: true
+    display: true
+    mounting: panel
+    revenue_grade: true
+    memory_days: 365
+    application_fit: [industrial plant, power quality application, main service]
+    base_score: 86
+  - id: panelmeter-x
+    name: PanelMeter X
+    family: PanelMeter
+    category: Local display meter
+    voltage_min: 90
+    voltage_max: 600
+    phases: [single, three]
+    wiring: ["1P2W", "3P3W", "3P4W"]
+    service_current_max: 1200
+    ct_secondary: [5]
+    protocols: [Modbus RTU, RS-485, Pulse output]
+    measurements: [Voltage, Current, Power, Energy, Power factor, Frequency]
+    logging: false
+    power_quality: false
+    ethernet: false
+    display: true
+    mounting: panel
+    revenue_grade: false
+    memory_days: 0
+    application_fit: [local display, rs-485 retrofit, equipment panel]
+    base_score: 62
+  - id: branchmonitor-24
+    name: BranchMonitor 24
+    family: BranchMonitor
+    category: Multi-circuit branch monitor
+    voltage_min: 90
+    voltage_max: 480
+    phases: [single, three]
+    wiring: ["1P2W", "3P4W"]
+    service_current_max: 400
+    ct_secondary: [0.333, 1]
+    protocols: [Modbus TCP, Ethernet, MQTT]
+    measurements: [Current, Power, Energy, Demand]
+    logging: true
+    power_quality: false
+    ethernet: true
+    display: false
+    mounting: din rail
+    revenue_grade: false
+    memory_days: 30
+    application_fit: [branch circuit monitoring, tenant floor, multi-circuit panel]
+    base_score: 70

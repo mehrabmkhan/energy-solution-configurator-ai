@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Fictional Product Catalog</h2>
+  <table><thead><tr><th>Product</th><th>Voltage</th><th>Current</th><th>Protocols</th><th>Logging</th><th>Power Quality</th><th>Mounting</th></tr></thead><tbody>
+  {% for item in catalog %}
+    <tr><td>{{ item.name }}</td><td>{{ item.voltage_min }}-{{ item.voltage_max }} V</td><td>{{ item.service_current_max }} A</td><td>{{ item.protocols|join(", ") }}</td><td>{{ "Yes" if item.logging else "No" }}</td><td>{{ "Yes" if item.power_quality else "No" }}</td><td>{{ item.mounting }}</td></tr>
+  {% endfor %}
+  </tbody></table>
+  <p class="muted">{{ disclaimer }}</p>
+</section>
+{% endblock %}

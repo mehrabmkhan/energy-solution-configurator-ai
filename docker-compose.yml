@@ -1,0 +1,13 @@
+services:
+  gridselect-ai:
+    build: .
+    environment:
+      GRIDSELECT_DB: /app/data/gridselect.db
+      GRIDSELECT_ENABLE_LLM: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - gridselect-data:/app/data
+
+volumes:
+  gridselect-data:

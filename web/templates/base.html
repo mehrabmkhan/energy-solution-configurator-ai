@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridSelect AI</title>
+  <style>
+    :root { font-family: Arial, sans-serif; color: #232720; background: #f5f6f1; }
+    body { margin: 0; background: #f5f6f1; }
+    header { background: #173b30; color: #fff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #d6a84f; }
+    h1, h2, h3 { margin: 0 0 10px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a, .button { border: 1px solid #b7c2ae; background: #ffffff; color: #173b30; border-radius: 6px; padding: 8px 10px; text-decoration: none; font-weight: 600; cursor: pointer; }
+    header nav a { background: #204c3f; color: #ffffff; border-color: #5c7f70; }
+    main { padding: 22px; max-width: 1360px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .panel { background: #ffffff; border: 1px solid #d6dccf; border-radius: 8px; padding: 16px; }
+    .metric { font-size: 30px; font-weight: 700; color: #173b30; }
+    .label { color: #64715f; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid #d6dccf; padding: 9px; text-align: left; vertical-align: top; }
+    th { color: #42513d; }
+    input, textarea, select { width: 100%; box-sizing: border-box; border: 1px solid #b7c2ae; border-radius: 5px; padding: 8px; font: inherit; background: #fbfcf8; }
+    textarea { min-height: 74px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    .check-grid label { display: flex; gap: 6px; align-items: center; }
+    .check-grid input { width: auto; }
+    .status-valid { color: #187a45; font-weight: 700; }
+    .status-needs { color: #9a6700; font-weight: 700; }
+    .status-bad { color: #b42318; font-weight: 700; }
+    .muted { color: #64715f; }
+    .score { font-weight: 700; color: #173b30; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>GridSelect AI</h1>
+      <div>Energy Metering Application Sizing & Solution Configurator</div>
+    </div>
+    <nav>
+      <a href="/">New Application</a>
+      <a href="/applications">Applications</a>
+      <a href="/catalog">Product Catalog</a>
+      <a href="/compare">Compare Products</a>
+      <a href="/docs">API</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Applications</h2>
+  <table><thead><tr><th>ID</th><th>Customer</th><th>Status</th><th>Recommended</th><th>Created</th></tr></thead><tbody>
+  {% for item in applications %}
+    <tr><td><a href="/applications/{{ item.id }}">{{ item.id }}</a></td><td>{{ item.customer_name }}</td><td>{{ item.status }}</td><td>{{ item.recommended_product or "None" }}</td><td>{{ item.created_at }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">No applications configured yet.</td></tr>
+  {% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}
